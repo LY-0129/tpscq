@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>图片字幕生成器</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">图片字幕生成器</header>
+    <main class="main">
+      <section class="panel left">
+        <div class="card">
+          <h2>上传图片</h2>
+          <div class="upload-row">
+            <label class="btn">
+              <input id="fileInput" type="file" accept="image/*">
+              <span>+ 选择图片</span>
+            </label>
+            <span id="fileName" class="file-name"></span>
+          </div>
+        </div>
+        <div class="card">
+          <h2>字幕设置</h2>
+          <div class="grid">
+            <label>
+              <span>字幕高度</span>
+              <div class="inline">
+                <input id="stripeHeight" type="number" min="24" max="160" step="2" value="80">
+                <span class="suffix">px</span>
+              </div>
+            </label>
+            <label>
+              <span>字体大小</span>
+              <div class="inline">
+                <input id="fontSize" type="number" min="16" max="96" step="1" value="40">
+                <span class="suffix">px</span>
+              </div>
+            </label>
+            <label>
+              <span>字体颜色</span>
+              <input id="fontColor" type="color" value="#FFFFFF">
+            </label>
+            <label>
+              <span>轮廓颜色</span>
+              <input id="strokeColor" type="color" value="#000000">
+            </label>
+            <label>
+              <span>字体样式</span>
+              <select id="fontFamily">
+                <option value="Microsoft YaHei">微软雅黑</option>
+                <option value="Noto Sans SC">Noto Sans SC</option>
+                <option value="PingFang SC">苹方</option>
+                <option value="Source Han Sans SC">思源黑体</option>
+                <option value="system-ui">系统默认</option>
+              </select>
+            </label>
+            <label>
+              <span>字体粗细</span>
+              <select id="fontWeight">
+                <option value="400">正常</option>
+                <option value="300">细</option>
+                <option value="500">中</option>
+                <option value="700">粗</option>
+              </select>
+            </label>
+            <label>
+              <span>行间距</span>
+              <div class="inline">
+                <input id="lineGap" type="number" min="0" max="16" step="1" value="8">
+                <span class="suffix">px</span>
+              </div>
+            </label>
+            <label>
+              <span>边距</span>
+              <div class="inline">
+                <input id="margin" type="number" min="0" max="32" step="1" value="16">
+                <span class="suffix">px</span>
+              </div>
+            </label>
+          </div>
+        </div>
+        <div class="card">
+          <h2>字幕内容</h2>
+          <textarea id="textInput" rows="8" placeholder="每行一条字幕"></textarea>
+        </div>
+        <div class="actions">
+          <button id="generateBtn" class="primary">生成字幕图片</button>
+          <button id="saveBtn">保存图片</button>
+          <div id="successTip" class="success" hidden>字幕图片生成成功！</div>
+        </div>
+      </section>
+      <section class="panel right">
+        <div class="card preview-card">
+          <h2>预览</h2>
+          <div class="preview-wrap">
+            <canvas id="previewCanvas"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
